@@ -1,0 +1,1252 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#160d2c">
+<title>INAS — The Enchanted Universe</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Playfair+Display:wght@600;700;800&display=swap');
+
+:root{
+ --pink:#ff9dcc;
+ --rose:#ef65ac;
+ --purple:#b79aff;
+ --blue:#94dcff;
+ --gold:#ffe4a5;
+ --dark:#160d2c;
+ --glass:rgba(255,255,255,.09);
+ --line:rgba(255,255,255,.17);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;min-height:100vh;background:#160d2c;color:#fff;
+ font-family:'Cairo',sans-serif;overflow-x:hidden;
+}
+button,input{font:inherit}
+button{cursor:pointer}
+button:active{transform:scale(.96)}
+.hidden{display:none!important}
+
+#background{
+ position:fixed;inset:0;z-index:-5;
+ background:
+ radial-gradient(circle at 15% 15%,#75448c 0,transparent 37%),
+ radial-gradient(circle at 85% 80%,#45306f 0,transparent 42%),
+ linear-gradient(145deg,#100a24,#28153f 60%,#3c2055);
+ transition:background 1s ease;
+}
+#background:after{
+ content:"";position:absolute;inset:0;
+ background:radial-gradient(ellipse,transparent 25%,#09051288);
+}
+#particles{position:fixed;inset:0;z-index:-2;pointer-events:none;overflow:hidden}
+.particle{
+ position:absolute;bottom:-30px;color:#ffe1f3;
+ text-shadow:0 0 15px #ff9dcc;
+ animation:floatUp linear infinite;
+}
+@keyframes floatUp{
+ to{transform:translateY(-110vh) rotate(360deg);opacity:0}
+}
+@keyframes appear{
+ from{opacity:0;transform:translateY(22px) scale(.97)}
+ to{opacity:1;transform:translateY(0) scale(1)}
+}
+@keyframes glow{
+ 0%,100%{filter:drop-shadow(0 0 5px #ff9dcc)}
+ 50%{filter:drop-shadow(0 0 23px #ff9dcc)}
+}
+@keyframes pulse{
+ 0%,100%{transform:scale(1)}
+ 50%{transform:scale(1.08)}
+}
+@keyframes spin{to{transform:rotate(720deg)}}
+@keyframes shimmer{
+ 0%{background-position:0% 50%}
+ 100%{background-position:200% 50%}
+}
+@keyframes float{
+ 0%,100%{transform:translateY(0)}
+ 50%{transform:translateY(-10px)}
+}
+
+#start{
+ min-height:100vh;display:flex;align-items:center;justify-content:center;
+ padding:20px;text-align:center;
+}
+.start-card{
+ position:relative;overflow:hidden;
+ width:min(680px,100%);padding:38px 22px;
+ border:1px solid var(--line);border-radius:32px;
+ background:rgba(255,255,255,.09);
+ backdrop-filter:blur(18px);
+ box-shadow:0 25px 90px #0006;
+ animation:appear 1s ease;
+}
+.start-card:before{
+ content:"";position:absolute;inset:-50%;
+ background:linear-gradient(115deg,transparent 35%,#ffffff15 50%,transparent 65%);
+ transform:rotate(15deg);pointer-events:none;
+}
+.cover-image{
+ width:100%;height:180px;object-fit:cover;border-radius:20px;
+ margin-bottom:15px;display:none;
+}
+.moon{font-size:64px;animation:glow 3s infinite}
+.brand{
+ font-family:'Playfair Display',serif;
+ font-size:clamp(40px,10vw,72px);
+ color:#ffd5ed;letter-spacing:4px;
+ text-shadow:0 0 30px #f45da8;
+ margin:10px 0;
+}
+.start-card h2{font-size:17px;letter-spacing:2px}
+.subtitle{line-height:2.1;color:#eadcf8}
+.primary{
+ border:0;border-radius:50px;padding:13px 26px;
+ color:#381b43;font-weight:900;
+ background:linear-gradient(100deg,#ffe1f1,#f49dcc,#c8b0ff);
+ box-shadow:0 8px 30px #f45da866;
+ transition:.25s;
+}
+.primary:hover{transform:translateY(-4px);box-shadow:0 12px 35px #f45da899}
+.secondary{
+ border:1px solid var(--line);border-radius:30px;
+ padding:10px 17px;color:white;
+ background:rgba(255,255,255,.11);
+}
+.secondary:hover{background:#ffffff28}
+.small-note{font-size:12px;color:#cdb9df;margin-top:16px}
+
+#app{max-width:1100px;margin:auto;padding:12px 14px 60px;animation:appear .5s}
+header{
+ position:sticky;top:7px;z-index:20;
+ display:flex;align-items:center;justify-content:space-between;
+ gap:8px;padding:10px 13px;margin-bottom:17px;
+ border:1px solid var(--line);border-radius:20px;
+ background:rgba(25,13,45,.85);backdrop-filter:blur(16px);
+}
+.logo{font-family:'Playfair Display',serif;color:#ffd2ec;font-weight:bold;cursor:pointer}
+.header-actions{display:flex;gap:7px}
+.icon-btn{
+ width:40px;height:40px;border-radius:50%;
+ border:1px solid var(--line);color:white;
+ background:var(--glass);font-size:17px;
+}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:17px}
+.stat{
+ text-align:center;padding:9px 5px;
+ border:1px solid var(--line);border-radius:15px;
+ background:var(--glass);font-size:12px;color:#f5e7ff;
+}
+.stat b{display:block;font-size:19px;color:var(--gold)}
+.welcome{text-align:center;padding:23px 10px 25px}
+.welcome h1{font-size:clamp(25px,6vw,42px);color:#ffd4ec;margin:8px 0}
+.welcome p{line-height:2;color:#e6d8f6}
+.section-title{font-size:20px;color:#ffe0f2;margin:25px 2px 14px}
+.world-grid{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;
+}
+.world{
+ position:relative;overflow:hidden;min-height:155px;padding:15px 8px;
+ border:1px solid var(--line);border-radius:22px;
+ background:linear-gradient(145deg,#ffffff1d,#ffffff08);
+ text-align:center;backdrop-filter:blur(10px);transition:.3s;
+}
+.world:hover{transform:translateY(-6px);border-color:#ffb6df;box-shadow:0 12px 30px #e879bd33}
+.world .emoji{display:block;font-size:40px;margin:5px;animation:float 4s infinite}
+.world h3{font-size:14px;margin:7px 0 2px}
+.world small{color:#d7c6e9}
+.locked{opacity:.45;filter:grayscale(.8)}
+.lock{position:absolute;top:8px;left:10px}
+.world.done{border-color:#9ceac6}
+.panel{
+ padding:20px;border:1px solid var(--line);border-radius:23px;
+ background:rgba(255,255,255,.085);backdrop-filter:blur(12px);
+ margin:15px 0;box-shadow:0 15px 50px #0002;
+}
+.panel h2{color:#ffd1eb;margin-top:0}
+.panel p{line-height:2;color:#e8ddf5}
+.progress{height:9px;background:#ffffff20;border-radius:20px;overflow:hidden;margin:10px 0}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff9bcf,#c7a7ff);transition:.5s}
+#worldView{animation:appear .5s}
+.world-hero{
+ min-height:200px;border-radius:25px;padding:20px;
+ display:flex;align-items:center;justify-content:center;flex-direction:column;
+ text-align:center;background:linear-gradient(130deg,#9b5caa88,#e77fb588,#7c75ca88);
+ border:1px solid #ffffff33;position:relative;overflow:hidden;
+}
+.world-hero img{
+ position:absolute;inset:0;width:100%;height:100%;
+ object-fit:cover;opacity:.23;z-index:0;
+}
+.world-hero>*:not(img){position:relative;z-index:1}
+.world-hero .big{font-size:60px;animation:glow 3s infinite}
+.world-hero h1{margin:4px}
+.game-box{
+ background:rgba(12,8,30,.35);border:1px solid var(--line);
+ border-radius:19px;padding:17px;margin-top:14px;
+}
+.game-box h3{color:#ffe0f1;margin-top:0}
+.game-box p{line-height:2;color:#e7d9f5}
+.game-btn{
+ border:1px solid #ffffff33;background:#ffffff15;color:white;
+ border-radius:13px;padding:12px 15px;margin:5px;
+}
+.game-btn:hover{background:#ffffff2b}
+.answer{
+ display:block;width:100%;text-align:right;margin:8px 0;
+ padding:12px;border:1px solid #ffffff35;border-radius:13px;
+ background:#ffffff10;color:white;
+}
+.answer:hover{background:#ffffff28}
+.feedback{min-height:28px;color:var(--gold);font-weight:bold;margin-top:10px;line-height:1.8}
+input[type=text]{
+ width:100%;padding:13px;border-radius:12px;
+ border:1px solid #ffffff55;background:#ffffff12;
+ color:white;margin:9px 0;outline:none;
+}
+input::placeholder{color:#cbb8d8}
+.memory-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.memory-card{
+ min-height:65px;border-radius:13px;border:1px solid #ffffff35;
+ background:#ffffff14;color:white;font-size:25px;
+}
+.memory-card.open{background:#f49bce55}
+.memory-card.done{background:#8cdbb355;opacity:.65}
+.wheel{
+ width:205px;height:205px;margin:15px auto;border-radius:50%;
+ border:8px solid #ffe1f2;
+ background:conic-gradient(#e779b8 0 45deg,#9c79dc 45deg 90deg,#76aee5 90deg 135deg,#e5a0c9 135deg 180deg,#9d7bc8 180deg 225deg,#e779b8 225deg 270deg,#7eacd7 270deg 315deg,#d99acb 315deg);
+ display:flex;align-items:center;justify-content:center;
+ box-shadow:0 0 30px #f5a9dd88;font-size:40px;
+}
+.wheel.turn{animation:spin 2.3s cubic-bezier(.15,.7,.2,1)}
+.gallery{
+ display:grid;grid-template-columns:repeat(2,1fr);gap:10px;
+}
+.gallery img{width:100%;height:155px;object-fit:cover;border-radius:14px;background:#ffffff15}
+.gallery figure{margin:0;text-align:center;color:#e8d7f6;font-size:12px}
+#toast{
+ position:fixed;bottom:18px;left:50%;transform:translateX(-50%);
+ z-index:100;background:#fff0fa;color:#421d4d;
+ padding:12px 19px;border-radius:30px;
+ box-shadow:0 5px 30px #0005;font-weight:bold;
+ opacity:0;pointer-events:none;transition:.3s;
+ max-width:90%;text-align:center;
+}
+#toast.show{opacity:1;bottom:29px}
+#modal{
+ position:fixed;inset:0;z-index:50;background:#080412cc;
+ display:flex;align-items:center;justify-content:center;padding:17px;
+}
+.modal-card{
+ width:min(530px,100%);max-height:88vh;overflow:auto;
+ background:linear-gradient(145deg,#39204e,#211431);
+ border:1px solid #ffffff33;border-radius:25px;padding:23px;
+ text-align:center;box-shadow:0 20px 80px #0009;animation:appear .35s;
+}
+.modal-card h2{color:#ffd1eb}
+.modal-card p{line-height:2;color:#f1e4fa}
+.modal-close{float:left;background:none;border:0;color:white;font-size:24px}
+footer{text-align:center;color:#bda9d2;font-size:12px;margin:35px 0}
+@media(max-width:500px){
+ header{padding:8px}.logo{font-size:12px}
+ .world-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .panel{padding:16px}.memory-card{min-height:58px}
+ .stats{gap:5px}.stat{font-size:11px}
+}
+</style>
+</head>
+
+<body>
+<div id="background"></div>
+<div id="particles"></div>
+
+<audio id="music" src="music.mp3" loop preload="auto"></audio>
+<audio id="voice" src="voice.m4a" preload="auto"></audio>
+
+<section id="start">
+ <div class="start-card">
+  <img class="cover-image" id="coverImage" src="cover.JPEG" alt="عالم إيناس">
+  <div class="moon">🌙</div>
+  <div class="brand">INAS</div>
+  <h2>THE ENCHANTED UNIVERSE</h2>
+  <p class="subtitle">
+   في مكان بعيد عن العالم...<br>
+   توجد بوابة لا تظهر إلا لشخص واحد.<br>
+   خلفها عوالم من الأسرار والأحلام والمفاجآت.<br>
+   هل أنتِ مستعدة لاكتشافها؟
+  </p>
+  <button class="primary" onclick="enterUniverse()">✨ ابدئي المغامرة ✨</button>
+  <div class="small-note">يفضل استخدام السماعات للاستمتاع بالأصوات والموسيقى ♡</div>
+ </div>
+</section>
+
+<main id="app" class="hidden">
+ <header>
+  <div class="logo" id="logo">✦ INAS UNIVERSE</div>
+  <div class="header-actions">
+   <button class="icon-btn" onclick="toggleMusic()" id="musicBtn" title="الموسيقى">♫</button>
+   <button class="icon-btn" onclick="openJournal()" title="المذكرات">📖</button>
+   <button class="icon-btn" onclick="openSettings()" title="الإعدادات">⚙</button>
+  </div>
+ </header>
+
+ <div class="stats">
+  <div class="stat">⭐ النقاط<b id="points">0</b></div>
+  <div class="stat">🗝️ المفاتيح<b id="keys">0</b></div>
+  <div class="stat">💎 الأسرار<b id="secrets">0</b></div>
+  <div class="stat">🌍 العوالم<b id="unlocked">1</b></div>
+ </div>
+
+ <section id="home">
+  <div class="welcome">
+   <div style="font-size:36px">🦋 ✨ 🌸</div>
+   <h1>أهلاً بكِ يا إيناس</h1>
+   <p>هذا الكون ينتظركِ. كل باب يخفي حكاية، وكل اختيار يغيّر شيئاً في رحلتك.</p>
+   <div style="max-width:430px;margin:auto;text-align:right">
+    <small>تقدم المغامرة</small>
+    <div class="progress"><span id="progressBar"></span></div>
+    <small id="progressText">لم تبدأ المغامرة بعد</small>
+   </div>
+  </div>
+
+  <div class="section-title">🗺️ خريطة العوالم</div>
+  <div class="world-grid" id="worldGrid"></div>
+
+  <div class="panel">
+   <h2>📜 رسالة حارس العوالم</h2>
+   <p>أيتها المستكشفة، لا تثقي بكل باب مغلق، ولا تتجاهلي أي نجمة صغيرة. هناك سبعة مفاتيح يجب جمعها، وهناك غرفة لا تظهر حتى لمن يملك جميع المفاتيح.</p>
+   <button class="secondary" onclick="showClue()">اقرئي التلميح السري</button>
+  </div>
+
+  <div class="panel">
+   <h2>🎁 صندوق المفاجآت اليومي</h2>
+   <p>كل يوم يحمل هدية مختلفة. افتحي الصندوق واكتشفي ما ينتظرك.</p>
+   <button class="primary" onclick="dailyGift()">افتحي الصندوق 🎀</button>
+  </div>
+
+  <div class="panel">
+   <h2>🧭 غرفة الخريطة السرية</h2>
+   <p>يقول الحارس إن الخريطة لا تظهر إلا لمن يكتشف ثلاثة أسرار.</p>
+   <button class="secondary" onclick="secretMap()">حاولي فتح الخريطة</button>
+  </div>
+ </section>
+
+ <section id="worldView" class="hidden">
+  <button class="secondary" onclick="goHome()">← العودة إلى الخريطة</button>
+  <div class="world-hero" style="margin-top:14px">
+   <img id="worldImage" alt="">
+   <div class="big" id="worldEmoji">🌸</div>
+   <h1 id="worldTitle">العالم</h1>
+   <p id="worldDescription"></p>
+  </div>
+  <div class="panel">
+   <h2 id="worldIntro">أهلاً بكِ</h2>
+   <p id="worldStory"></p>
+   <div id="worldContent"></div>
+  </div>
+ </section>
+
+ <footer>صُنع بحب... لعالم لا يشبه سواه ♡ INAS UNIVERSE</footer>
+</main>
+
+<div id="modal" class="hidden" onclick="if(event.target.id==='modal')closeModal()">
+ <div class="modal-card">
+  <button class="modal-close" onclick="closeModal()">×</button>
+  <div id="modalContent"></div>
+ </div>
+</div>
+<div id="toast"></div>
+
+<script>
+/* =================================
+   INAS ENCHANTED UNIVERSE
+   Story • Games • Secrets • Audio
+================================= */
+
+const $=id=>document.getElementById(id);
+const music=$('music');
+const voice=$('voice');
+
+let audioCtx=null;
+let musicOn=true;
+let logoClicks=0;
+let starCount=0;
+let butterflyCount=0;
+let memoryCards=[],memoryOpen=[],memoryDone=0;
+let storyChoice="kind";
+let gardenWish="";
+
+const defaultState={
+ points:0,keys:0,secrets:0,
+ unlocked:1,completed:[],
+ foundSecrets:[],keyWorlds:[],
+ lastGift:"",
+ wishes:[],
+ path:"kind",
+ diary:[],
+ dailyStreak:0
+};
+let state={...defaultState};
+
+const worlds=[
+ {name:"بوابة الأحلام",emoji:"🚪",desc:"البداية من هنا",image:"",bg:0,
+ story:"أمامك بوابة قديمة تلمع تحت ضوء القمر. خلفها عالم لم يره أحد. لكن البوابة تحتاج إلى اختيارك الأول."},
+ {name:"غابة الأمنيات",emoji:"🌳",desc:"غابة تخفي الرسائل",image:"forest.JPEG",bg:1,
+ story:"وصلتِ إلى غابة تسمع الأمنيات. الأشجار تتحرك وكأنها تهمس باسمك. ابحثي عن الفراشات الثلاث."},
+ {name:"مملكة البلورات",emoji:"💎",desc:"ألغاز وأحجار سحرية",image:"",bg:2,
+ story:"في مملكة البلورات، كل حجر يحمل سؤالاً. لن يفتح الطريق إلا لمن يفكر جيداً."},
+ {name:"مكتبة الأسرار",emoji:"📚",desc:"كتب لا يقرؤها الجميع",image:"library.JPEG",bg:3,
+ story:"وجدتِ مكتبة لا نهاية لها. كتاب واحد فقط يحمل الرسالة التي تبحثين عنها."},
+ {name:"جزيرة الكنز",emoji:"🏝️",desc:"صناديق وكنوز",image:"island.JPEG",bg:4,
+ story:"على الجزيرة ثلاثة صناديق. واحد منها يخفي كنزاً قديماً ومفتاحاً ذهبياً."},
+ {name:"مدينة الألعاب",emoji:"🎡",desc:"مرح ومفاجآت",image:"",bg:5,
+ story:"مدينة لا تنام! فيها عجلة الحظ ولعبة الذاكرة وأسرار لا تظهر إلا بعد اللعب."},
+ {name:"مرصد النجوم",emoji:"🔭",desc:"رسائل من المجرات",image:"stars.JPEG",bg:6,
+ story:"في هذا المرصد، كل نجمة رسالة. اجمعي خمس نجوم لتسمعي صوت الكون."},
+ {name:"قصر القمر",emoji:"🏰",desc:"أبواب وغرف سرية",image:"castle.JPEG",bg:7,
+ story:"أمامك ثلاثة أبواب. أحدها يؤدي إلى غرفة ملكية، والآخران يخفيان مفاجآت."},
+ {name:"متحف الذكريات",emoji:"🖼️",desc:"صور ورسائل",image:"",bg:8,
+ story:"هنا تحفظ الأشياء الجميلة. افتحي الصور واكتشفي الرسالة التي تركها حارس المتحف."},
+ {name:"حديقة القلوب",emoji:"🌷",desc:"ازرعي أمنية",image:"",bg:9,
+ story:"كل زهرة هنا بدأت بأمنية. اكتبي أمنيتك وازرعيها في قلب الحديقة."},
+ {name:"مسرح المفاجآت",emoji:"🎭",desc:"حكايات وشخصيات",image:"",bg:10,
+ story:"ستائر المسرح تخفي ثلاث حكايات. اختاري واحدة، فقرارك سيؤثر في نهاية القصة."},
+ {name:"قلب الكون",emoji:"🌌",desc:"الرسالة والنهاية",image:"",bg:11,
+ story:"وصلتِ إلى قلب الكون. هنا تتجمع كل المفاتيح والرسائل والاختيارات التي صنعتِها."}
+];
+
+const backgrounds=[
+ "radial-gradient(circle at 20% 20%,#9b5bb0,transparent 40%),linear-gradient(130deg,#160d32,#44245d)",
+ "radial-gradient(circle at 80% 15%,#6aa78b,transparent 40%),linear-gradient(130deg,#102b36,#285a57)",
+ "radial-gradient(circle at 20% 80%,#6e9bdf,transparent 40%),linear-gradient(130deg,#171c48,#51428c)",
+ "radial-gradient(circle at 80% 20%,#ad78bc,transparent 40%),linear-gradient(130deg,#251536,#493064)",
+ "radial-gradient(circle at 20% 20%,#e2a56c,transparent 40%),linear-gradient(130deg,#32204a,#6b4265)",
+ "radial-gradient(circle at 80% 30%,#ec8fc1,transparent 40%),linear-gradient(130deg,#49214c,#8e477a)",
+ "radial-gradient(circle at 20% 20%,#5b8fd3,transparent 40%),linear-gradient(130deg,#101b42,#373e79)",
+ "radial-gradient(circle at 70% 20%,#c18ce5,transparent 40%),linear-gradient(130deg,#211238,#57336e)",
+ "radial-gradient(circle at 20% 20%,#e99cbd,transparent 40%),linear-gradient(130deg,#392044,#81517c)",
+ "radial-gradient(circle at 80% 20%,#79b99c,transparent 40%),linear-gradient(130deg,#173c3a,#466d5d)",
+ "radial-gradient(circle at 20% 20%,#e5a5a5,transparent 40%),linear-gradient(130deg,#281532,#67405c)",
+ "radial-gradient(circle at 50% 30%,#8974d7,transparent 45%),linear-gradient(130deg,#090e2c,#38265f)"
+];
+
+/* ---------- SAVE SYSTEM ---------- */
+function save(){
+ localStorage.setItem('inasUniverseSave',JSON.stringify(state));
+ updateStats();
+}
+function load(){
+ try{
+  const old=JSON.parse(localStorage.getItem('inasUniverseSave'));
+  if(old)state={...defaultState,...old};
+ }catch(e){}
+ updateStats();
+}
+function updateStats(){
+ $('points').textContent=state.points;
+ $('keys').textContent=state.keys;
+ $('secrets').textContent=state.secrets;
+ $('unlocked').textContent=state.unlocked;
+ $('progressBar').style.width=Math.min(100,state.completed.length/12*100)+'%';
+ $('progressText').textContent=state.completed.length+' من 12 عالماً اكتُشف';
+}
+function addPoints(n){
+ state.points+=n;save();
+}
+function addKey(worldId){
+ if(worldId!==undefined && state.keyWorlds.includes(worldId))return;
+ if(worldId!==undefined)state.keyWorlds.push(worldId);
+ state.keys++;save();sound('key');
+ toast('حصلتِ على مفتاح سحري! 🗝️');
+}
+function addSecret(id){
+ if(state.foundSecrets.includes(id))return;
+ state.foundSecrets.push(id);
+ state.secrets++;addPoints(20);save();
+ sound('secret');toast('اكتشفتِ سراً جديداً! 💎');
+}
+function completeWorld(i){
+ if(state.completed.includes(i))return;
+ state.completed.push(i);
+ state.unlocked=Math.max(state.unlocked,Math.min(12,i+2));
+ addPoints(30);
+ save();renderWorlds();
+ sound('win');
+ toast('رائعة! لقد فتحتِ عالماً جديداً 🎉');
+}
+function toast(msg){
+ const t=$('toast');t.textContent=msg;t.classList.add('show');
+ clearTimeout(window.toastTimer);
+ window.toastTimer=setTimeout(()=>t.classList.remove('show'),2800);
+}
+
+/* ---------- SOUND ENGINE ---------- */
+function initAudio(){
+ if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();
+ if(audioCtx.state==='suspended')audioCtx.resume();
+}
+function tone(freq,duration,type='sine',volume=.06,delay=0){
+ if(!audioCtx)return;
+ const osc=audioCtx.createOscillator();
+ const gain=audioCtx.createGain();
+ osc.type=type;
+ osc.frequency.setValueAtTime(freq,audioCtx.currentTime+delay);
+ gain.gain.setValueAtTime(volume,audioCtx.currentTime+delay);
+ gain.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+delay+duration);
+ osc.connect(gain);gain.connect(audioCtx.destination);
+ osc.start(audioCtx.currentTime+delay);
+ osc.stop(audioCtx.currentTime+delay+duration);
+}
+function sound(kind){
+ initAudio();
+ const effects={
+  click:()=>tone(620,.07,'sine',.035),
+  key:()=>{tone(650,.12,'sine',.07);tone(980,.22,'sine',.06,.12)},
+  chest:()=>{tone(150,.2,'triangle',.08);tone(350,.3,'sine',.07,.17);tone(780,.4,'sine',.06,.32)},
+  win:()=>[523,659,784,1046].forEach((f,i)=>tone(f,.28,'sine',.06,i*.13)),
+  error:()=>{tone(190,.2,'triangle',.07);tone(140,.22,'triangle',.05,.16)},
+  secret:()=>[660,880,1175,1480].forEach((f,i)=>tone(f,.35,'sine',.05,i*.12)),
+  magic:()=>[400,600,900,1200].forEach((f,i)=>tone(f,.22,'sine',.04,i*.08)),
+  pop:()=>tone(820,.06,'sine',.04),
+  door:()=>{tone(120,.35,'triangle',.08);tone(250,.45,'triangle',.06,.2)},
+  sparkle:()=>{tone(1100,.1,'sine',.04);tone(1500,.2,'sine',.035,.12)}
+ };
+ (effects[kind]||effects.click)();
+}
+document.addEventListener('click',e=>{
+ if(e.target.closest('button'))sound('click');
+});
+
+/* ---------- START AND MUSIC ---------- */
+function enterUniverse(){
+ initAudio();
+ $('start').classList.add('hidden');
+ $('app').classList.remove('hidden');
+ music.volume=.35;
+ if(musicOn)music.play().catch(()=>toast('اضغطي زر الموسيقى لتشغيلها'));
+ createParticles();renderWorlds();
+ toast('أهلاً بكِ في عالمك السري يا إيناس ♡');
+}
+function toggleMusic(){
+ musicOn=!musicOn;
+ if(musicOn){
+  music.play().catch(()=>toast('تأكدي من وجود music.mp3'));
+  $('musicBtn').textContent='♫';
+ }else{
+  music.pause();$('musicBtn').textContent='♪';
+ }
+}
+function createParticles(){
+ const area=$('particles');
+ for(let i=0;i<35;i++){
+  const p=document.createElement('span');
+  p.className='particle';
+  p.textContent=['✦','♡','✧','❀','⋆','✨'][Math.floor(Math.random()*6)];
+  p.style.left=Math.random()*100+'%';
+  p.style.animationDuration=(9+Math.random()*16)+'s';
+  p.style.animationDelay=(-Math.random()*20)+'s';
+  p.style.fontSize=(10+Math.random()*17)+'px';
+  area.appendChild(p);
+ }
+}
+
+/* ---------- WORLD MAP ---------- */
+function renderWorlds(){
+ const grid=$('worldGrid');grid.innerHTML='';
+ worlds.forEach((w,i)=>{
+  const locked=i>=state.unlocked;
+  const done=state.completed.includes(i);
+  const card=document.createElement('div');
+  card.className='world'+(locked?' locked':'')+(done?' done':'');
+  card.innerHTML=`
+   ${locked?'<span class="lock">🔒</span>':done?'<span class="lock">✓</span>':''}
+   <span class="emoji">${w.emoji}</span>
+   <h3>${w.name}</h3>
+   <small>${locked?'مغلق حالياً':done?'تم اكتشافه':'اضغطي للاستكشاف'}</small>`;
+  card.onclick=()=>openWorld(i);
+  grid.appendChild(card);
+ });
+ updateStats();
+}
+function goHome(){
+ $('worldView').classList.add('hidden');
+ $('home').classList.remove('hidden');
+ $('background').style.background=backgrounds[0];
+ renderWorlds();window.scrollTo({top:0,behavior:'smooth'});
+}
+function openWorld(i){
+ if(i>=state.unlocked){
+  sound('error');toast('هذا العالم مغلق! اكتشفي العالم السابق أولاً 🔐');return;
+ }
+ sound('door');
+ const w=worlds[i];
+ $('home').classList.add('hidden');
+ $('worldView').classList.remove('hidden');
+ $('worldEmoji').textContent=w.emoji;
+ $('worldTitle').textContent=w.name;
+ $('worldDescription').textContent=w.desc;
+ $('worldIntro').textContent='أهلاً بكِ في '+w.name;
+ $('worldStory').textContent=w.story;
+ $('background').style.background=backgrounds[i];
+ const img=$('worldImage');
+ if(w.image){
+  img.src=w.image;img.style.display='block';
+  img.onerror=()=>{img.style.display='none'};
+ }else{
+  img.removeAttribute('src');img.style.display='none';
+ }
+ renderWorldContent(i);
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function renderWorldContent(i){
+ const box=$('worldContent');box.innerHTML='';
+ [
+  portalGame,forestGame,riddleGame,libraryGame,treasureGame,
+  funCity,starGame,palaceGame,galleryGame,gardenGame,
+  theatreGame,finalWorld
+ ][i](box);
+}
+
+/* ---------- WORLD 1: PORTAL ---------- */
+function portalGame(box){
+ box.innerHTML=`
+ <div class="game-box">
+  <h3>🚪 اختيار بداية الحكاية</h3>
+  <p>ظهرت أمامك ثلاث بوابات. أي طريق ستختارين؟</p>
+  <button class="answer" onclick="choosePath('kind')">🌸 طريق الزهور واللطف</button>
+  <button class="answer" onclick="choosePath('mystery')">🌙 طريق الأسرار والغموض</button>
+  <button class="answer" onclick="choosePath('stars')">⭐ طريق النجوم والأحلام</button>
+  <div class="feedback" id="portalFeedback"></div>
+ </div>
+ <div class="game-box">
+  <h3>✨ النجمة الأولى</h3>
+  <p>اضغطي على النجمة المضيئة لتفتحي البوابة.</p>
+  <div style="text-align:center">
+   <button class="game-btn" style="font-size:45px" onclick="portalStar()">🌟</button>
+  </div>
+ </div>`;
+}
+function choosePath(path){
+ storyChoice=path;state.path=path;save();
+ const messages={
+  kind:'اختيار جميل. ستقودك الزهور إلى أسرار لطيفة.',
+  mystery:'اختيار جريء! ستظهر لكِ ألغاز إضافية.',
+  stars:'اختيار رائع. النجوم ستترك لكِ رسائل خاصة.'
+ };
+ $('portalFeedback').textContent=messages[path];
+ addPoints(10);
+}
+function portalStar(){
+ if(state.completed.includes(0)){toast('لقد فتحتِ البوابة بالفعل!');return}
+ addKey(0);completeWorld(0);
+ addSecret('portalStar');
+}
+
+/* ---------- WORLD 2: FOREST ---------- */
+function forestGame(box){
+ box.innerHTML=`
+ <div class="game-box">
+  <h3>🦋 فراشات الغابة الثلاث</h3>
+  <p>اضغطي على الفراشات حتى تجمعي ثلاثاً. إحداها تحمل مفتاحاً.</p>
+  <div class="action-row" style="justify-content:center">
+   <button class="game-btn" onclick="catchButterfly(0)">🦋</button>
+   <button class="game-btn" onclick="catchButterfly(1)">🦋</button>
+   <button class="game-btn" onclick="catchButterfly(2)">🦋</button>
+   <button class="game-btn" onclick="catchButterfly(3)">🦋</button>
+  </div>
+  <div class="feedback" id="butterflyFeedback">الفراشات: 0 / 3</div>
+ </div>
+ <div class="game-box">
+  <h3>🌳 شجرة الأمنيات</h3>
+  <p>اختاري ورقة لتقرئي رسالة الغابة.</p>
+  <div class="action-row">
+   ${['🍃','🌿','🍀','🌱','🌸'].map((x,i)=>`<button class="game-btn" onclick="leafPick(${i})">${x}</button>`).join('')}
+  </div>
+  <div class="feedback" id="leafFeedback"></div>
+ </div>`;
+ butterflyCount=0;
+}
+function catchButterfly(n){
+ if(butterflyCount>=3)return;
+ butterflyCount++;
+ $('butterflyFeedback').textContent='الفراشات: '+butterflyCount+' / 3';
+ sound('sparkle');addPoints(5);
+ if(butterflyCount===3){
+  $('butterflyFeedback').textContent='جمعتِ الفراشات الثلاث! ظهر مفتاح بين الأزهار.';
+  addKey(1);completeWorld(1);addSecret('butterflies');
+ }
+}
+function leafPick(i){
+ const msgs=[
+  'الأمنية الجميلة تبدأ بخطوة صغيرة.',
+  'كل يوم يحمل فرصة جديدة.',
+  'لا تتوقفي عن الحلم.',
+  'أنتِ تستحقين الفرح والطمأنينة.',
+  'هناك مفاجأة تنتظرك خلف الباب القادم.'
+ ];
+ $('leafFeedback').textContent=msgs[i];
+ sound('magic');addPoints(3);
+}
+
+/* ---------- WORLD 3: CRYSTAL RIDDLE ---------- */
+function riddleGame(box){
+ box.innerHTML=`
+ <div class="game-box">
+  <h3>💎 لغز البلورة</h3>
+  <p>شيء يخصك، لكن الآخرين يستعملونه أكثر منك. ما هو؟</p>
+  <button class="answer" onclick="riddleAnswer(0)">اسمك</button>
+  <button class="answer" onclick="riddleAnswer(1)">ظلك</button>
+  <button class="answer" onclick="riddleAnswer(2)">قلبك</button>
+  <div class="feedback" id="riddleFeedback"></div>
+ </div>
+ <div class="game-box">
+  <h3>🔷 ترتيب البلورات</h3>
+  <p>ما الترتيب الصحيح للألوان؟ أحمر، أزرق، أحمر، أزرق...</p>
+  <button class="game-btn" onclick="crystalSequence('أحمر')">🔴 أحمر</button>
+  <button class="game-btn" onclick="crystalSequence('أزرق')">🔵 أزرق</button>
+  <div class="feedback" id="crystalFeedback"></div>
+ </div>`;
+ window.crystalStep=0;
+}
+function riddleAnswer(n){
+ if(n===0){
+  $('riddleFeedback').textContent='إجابة صحيحة! البلورة تضيء.';
+  addKey(2);addSecret('riddle');completeWorld(2);
+ }else{
+  $('riddleFeedback').textContent='ليست الإجابة الصحيحة. حاولي مجدداً.';
+  sound('error');
+ }
+}
+function crystalSequence(v){
+ const correct=window.crystalStep%2===0?'أحمر':'أزرق';
+ if(v===correct){
+  window.crystalStep++;
+  $('crystalFeedback').textContent='صحيح! '+window.crystalStep+' / 4';
+  sound('pop');
+  if(window.crystalStep===4){
+   $('crystalFeedback').textContent='رائعة! أكملتِ التسلسل.';
+   addPoints(20);addSecret('crystalSequence');
+  }
+ }else{
+  window.crystalStep=0;
+  $('crystalFeedback').textContent='خطأ! ابدئي من جديد.';
+  sound('error');
+ }
+}
+
+/* ---------- WORLD 4: LIBRARY ---------- */
+function libraryGame(box){
+ box.innerHTML=`
+ <div class="game-box">
+  <h3>📚 الكتاب المقفل</h3>
+  <p>الكتاب يقول: «اكتبي الاسم الذي بُني هذا العالم من أجله».</p>
+  <input type="text" id="libraryPassword" placeholder="كلمة المرور">
+  <button class="primary" onclick="checkLibrary()">افتحي الكتاب</button>
+  <div class="feedback" id="libraryFeedback"></div>
+ </div>
+ <div class="game-box">
+  <h3>📖 صفحات الرسائل</h3>
+  <button class="secondary" onclick="randomMessage()">افتحي صفحة عشوائية</button>
+  <div class="feedback" id="bookMessage"></div>
+ </div>`;
+}
+function checkLibrary(){
+ const v=$('libraryPassword').value.trim().toLowerCase();
+ if(v==='inas'||v==='إيناس'||v==='ايناس'){
+  $('libraryFeedback').textContent='انفتح الكتاب! وجدتِ المفتاح الرابع.';
+  addKey(3);addSecret('library');completeWorld(3);
+ }else{
+  $('libraryFeedback').textContent='الكتاب لم يتعرف على الكلمة. تذكري اسم صاحبة العالم.';
+  sound('error');
+ }
+}
+function randomMessage(){
+ const msgs=[
+  'كل النجوم هنا تضيء باسمك.',
+  'لا تنسي أن تمنحي نفسك وقتاً للفرح.',
+  'الأشياء الجميلة تحتاج أحياناً إلى الصبر.',
+  'أنتِ بطلة حكايتك.',
+  'هناك أبواب كثيرة لم تكتشفيها بعد.'
+ ];
+ $('bookMessage').textContent=msgs[Math.floor(Math.random()*msgs.length)];
+ sound('magic');
+}
+
+/* ---------- WORLD 5: TREASURE ---------- */
+function treasureGame(box){
+ box.innerHTML=`
+ <div class="game-box">
+  <h3>🏝️ صناديق الجزيرة</h3>
+  <p>ثلاثة صناديق. واحد يخفي الكنز، والثاني يحمل رسالة، والثالث فارغ.</p>
+  <div class="action-row" style="justify-content:center">
+   <button class="game-btn" onclick="chestPick(0)">🎁</button>
+   <button class="game-btn" onclick="chestPick(1)">🎁</button>
+   <button class="game-btn" onclick="chestPick(2)">🎁</button>
+  </div>
+  <div class="feedback" id="chestFeedback"></div>
+ </div>
+ <div class="game-box">
+  <h3>🗺️ خريطة القراصنة</h3>
+  <p>التلميح: الكنز ليس في الصندوق الأول، والرسالة ليست في الأخير.</p>
+  <button class="secondary" onclick="showTreasureClue()">قراءة التلميح</button>
+ </div>`;
+}
+function chestPick(n){
+ if(state.foundSecrets.includes('chest'+n)){
+  toast('لقد فتحتِ هذا الصندوق من قبل.');return;
+ }
+ sound('chest');
+ if(n===1){
+  $('chestFeedback').textContent='وجدتِ الكنز! داخله مفتاح ذهبي وجواهر.';
+  addKey(4);addPoints(50);addSecret('treasure');
+  addSecret('chest1');completeWorld(4);
+ }else if(n===0){
+  $('chestFeedback').textContent='وجدتِ رسالة قديمة: «اتبعي ضوء القمر».';
+  addPoints(10);addSecret('chest0');
+ }else{
+  $('chestFeedback').textContent='الصندوق فارغ... لكنك وجدتِ بعض العملات.';
+  addPoints(5);addSecret('chest2');
+ }
+}
+function showTreasureClue(){
+ showModal('<h2>🗺️ خريطة الكنز</h2><p>الصندوق الأول يخفي رسالة، والثاني يخفي الكنز، والثالث يخفي بعض العملات.</p>');
+}
+
+/* ---------- WORLD 6: FUN CITY ---------- */
+function funCity(box){
+ box.innerHTML=`
+ <div class="game-box">
+  <h3>🎡 عجلة الحظ</h3>
+  <div class="wheel" id="wheel">🎀</div>
+  <button class="primary" onclick="spinWheel()">أديري العجلة</button>
+  <div class="feedback" id="wheelFeedback"></div>
+ </div>
+ <div class="game-box">
+  <h3>🧠 لعبة الذاكرة</h3>
+  <p>اكشفي البطاقات وابحثي عن أربعة أزواج متطابقة.</p>
+  <div class="memory-grid" id="memoryGrid"></div>
+  <div class="feedback" id="memoryFeedback"></div>
+  <button class="secondary" onclick="startMemory()">إعادة اللعبة</button>
+ </div>
+ <div class="game-box">
+  <h3>⚡ تحدي السرعة</h3>
+  <p>اضغطي الزر عندما تظهر كلمة الآن!</p>
+  <button class="secondary" onclick="startReflex()">ابدئي التحدي</button>
+  <div id="reflexArea" class="feedback">استعدي...</div>
+ </div>`;
+ startMemory();
+}
+function spinWheel(){
+ const w=$('wheel');
+ w.classList.remove('turn');void w.offsetWidth;w.classList.add('turn');
+ setTimeout(()=>{
+  const prizes=['10 نقاط','20 نقطة','مفتاح سحري','رسالة سرية','30 نقطة'];
+  const p=Math.floor(Math.random()*prizes.length);
+  $('wheelFeedback').textContent='جائزتك: '+prizes[p]+' ✨';
+  if(p===2)addKey(5);
+  else if(p===3)addSecret('wheel');
+  else addPoints((p+1)*10);
+  completeWorld(5);sound('win');
+ },2300);
+}
+function startMemory(){
+ const grid=$('memoryGrid');if(!grid)return;
+ memoryCards=['🌸','🌙','🦋','💎','🌸','🌙','🦋','💎'].sort(()=>Math.random()-.5);
+ memoryOpen=[];memoryDone=0;grid.innerHTML='';
+ memoryCards.forEach((v,i)=>{
+  const b=document.createElement('button');
+  b.className='memory-card';b.textContent='?';
+  b.onclick=()=>flipMemory(i,b);
+  grid.appendChild(b);
+ });
+ $('memoryFeedback').textContent='اعثري على أربعة أزواج.';
+}
+function flipMemory(i,b){
+ if(memoryOpen.length>=2||b.classList.contains('done')||b.classList.contains('open'))return;
+ b.textContent=memoryCards[i];b.classList.add('open');
+ memoryOpen.push({i,b});
+ if(memoryOpen.length===2){
+  const [a,c]=memoryOpen;
+  if(memoryCards[a.i]===memoryCards[c.i]){
+   a.b.classList.add('done');c.b.classList.add('done');
+   a.b.classList.remove('open');c.b.classList.remove('open');
+   memoryDone++;memoryOpen=[];sound('win');
+   if(memoryDone===4){
+    $('memoryFeedback').textContent='ممتاز! أكملتِ لعبة الذاكرة.';
+    addPoints(40);addSecret('memory');completeWorld(5);
+   }
+  }else{
+   setTimeout(()=>{
+    a.b.textContent='?';c.b.textContent='?';
+    a.b.classList.remove('open');c.b.classList.remove('open');
+    memoryOpen=[];
+   },800);
+  }
+ }
+}
+function startReflex(){
+ const area=$('reflexArea');
+ area.textContent='انتظري...';
+ setTimeout(()=>{
+  area.innerHTML='<button class="primary" onclick="reflexWin()">الآن! اضغطي بسرعة!</button>';
+ },1500+Math.random()*3000);
+}
+function reflexWin(){
+ $('reflexArea').textContent='سريعة جداً! أحسنتِ!';
+ addPoints(25);sound('win');
+}
+
+/* ---------- WORLD 7: STARS ---------- */
+function starGame(box){
+ box.innerHTML=`
+ <div class="game-box">
+  <h3>🔭 اجمعي النجوم</h3>
+  <p>اضغطي النجمة خمس مرات لتكتشفي الرسالة السماوية.</p>
+  <div style="text-align:center;padding:10px">
+   <button class="game-btn" style="font-size:65px" onclick="catchStar()">⭐</button>
+  </div>
+  <div class="feedback" id="starFeedback">النجوم: 0 / 5</div>
+ </div>
+ <div class="game-box">
+  <h3>🌠 رسالة من مجرة بعيدة</h3>
+  <button class="secondary" onclick="starMessage()">استقبلي رسالة</button>
+  <div class="feedback" id="starMessage"></div>
+ </div>`;
+ starCount=0;
+}
+function catchStar(){
+ starCount++;
+ $('starFeedback').textContent='النجوم: '+Math.min(5,starCount)+' / 5';
+ sound('sparkle');addPoints(2);
+ if(starCount===5){
+  $('starFeedback').textContent='اكتمل ضوء النجوم!';
+  addKey(6);addSecret('stars');completeWorld(6);
+ }
+}
+function starMessage(){
+ const msgs=[
+  'حتى أبعد النجوم يمكن رؤيتها من مكانك.',
+  'أمنية واحدة قد تغير يوماً كاملاً.',
+  'لا تنسي أن تبتسمي للسماء.',
+  'كل رحلة عظيمة تبدأ بخطوة.'
+ ];
+ $('starMessage').textContent=msgs[Math.floor(Math.random()*msgs.length)];
+ sound('magic');
+}
+
+/* ---------- WORLD 8: CASTLE ---------- */
+function palaceGame(box){
+ box.innerHTML=`
+ <div class="game-box">
+  <h3>🏰 الأبواب الثلاثة</h3>
+  <p>اختاري باباً. هناك غرفة سرية خلف أحد الأبواب.</p>
+  <div class="action-row" style="justify-content:center">
+   <button class="game-btn" onclick="palaceDoor(0)">🚪 الأول</button>
+   <button class="game-btn" onclick="palaceDoor(1)">🚪 الثاني</button>
+   <button class="game-btn" onclick="palaceDoor(2)">🚪 الثالث</button>
+  </div>
+  <div class="feedback" id="palaceFeedback"></div>
+ </div>
+ <div class="game-box">
+  <h3>🔐 قفل القصر</h3>
+  <p>الحارس يهمس: «اثنان، سبعة، واحد».</p>
+  <input type="text" id="castleCode" placeholder="اكتبي الرمز">
+  <button class="primary" onclick="castleUnlock()">فتح القفل</button>
+  <div class="feedback" id="castleFeedback"></div>
+ </div>`;
+}
+function palaceDoor(n){
+ if(n===1){
+  $('palaceFeedback').textContent='وجدتِ الغرفة الملكية ومفتاحاً ذهبياً!';
+  addKey(7);addSecret('palace');completeWorld(7);
+ }else{
+  $('palaceFeedback').textContent=n===0?'غرفة مليئة بالورود.':'غرفة مليئة بالمرايا.';
+  addPoints(5);
+ }
+}
+function castleUnlock(){
+ if($('castleCode').value.trim()==='271'){
+  $('castleFeedback').textContent='فتح القفل! وجدتِ صندوقاً ملكياً.';
+  addSecret('castleCode');addPoints(25);sound('chest');
+ }else{
+  $('castleFeedback').textContent='الرمز غير صحيح.';
+  sound('error');
+ }
+}
+
+/* ---------- WORLD 9: GALLERY ---------- */
+function galleryGame(box){
+ box.innerHTML=`
+ <div class="game-box">
+  <h3>🖼️ متحف الذكريات</h3>
+  <p>يمكنك إضافة صورك الخاصة بجانب ملف index.html بهذه الأسماء:</p>
+  <div class="gallery">
+   ${[1,2,3,4].map(n=>`
+    <figure>
+     <img src="memory${n}.jpg" alt="ذكرى ${n}" onerror="this.style.opacity='.15';this.alt='أضيفي صورة memory${n}.jpg'">
+     <figcaption>ذكرى ${n}</figcaption>
+    </figure>`).join('')}
+  </div>
+  <button class="secondary" onclick="gallerySurprise()">اكتشفي رسالة المتحف</button>
+  <div class="feedback" id="galleryFeedback"></div>
+ </div>`;
+}
+function gallerySurprise(){
+ $('galleryFeedback').textContent='بعض الذكريات لا تحتاج إلى صورة كي تبقى جميلة. ♡';
+ addSecret('gallery');completeWorld(8);
+}
+
+/* ---------- WORLD 10: GARDEN ---------- */
+function gardenGame(box){
+ box.innerHTML=`
+ <div class="game-box">
+  <h3>🌷 حديقة الأمنيات</h3>
+  <p>اكتبي أمنية صغيرة. ستصبح زهرة في هذه الحديقة.</p>
+  <input id="wish" type="text" placeholder="أمنيتي هي...">
+  <button class="primary" onclick="plantWish()">ازرعي الأمنية 🌱</button>
+  <div class="feedback" id="wishFeedback"></div>
+  <div style="font-size:48px;text-align:center" id="flowers">🌱</div>
+ </div>
+ <div class="game-box">
+  <h3>💌 رسائل الزهور</h3>
+  <button class="secondary" onclick="flowerMessage()">اقرئي رسالة زهرة</button>
+  <div class="feedback" id="flowerMessage"></div>
+ </div>`;
+}
+function plantWish(){
+ const v=$('wish').value.trim();
+ if(!v){toast('اكتبي أمنية أولاً');return}
+ gardenWish=v;state.wishes.push(v);save();
+ $('flowers').textContent='🌷🌸🌺🌻';
+ $('wishFeedback').textContent='أصبحت أمنيتك زهرة في هذه الحديقة: '+v;
+ addPoints(20);addSecret('garden');completeWorld(9);sound('magic');
+}
+function flowerMessage(){
+ const msgs=['كل زهرة تحتاج إلى وقت كي تتفتح.','امنحي نفسك بعض اللطف.','الأمل بذرة صغيرة.','ابتسمي، فقد يكون اليوم أجمل مما تتوقعين.'];
+ $('flowerMessage').textContent=msgs[Math.floor(Math.random()*msgs.length)];
+}
+
+/* ---------- WORLD 11: THEATRE ---------- */
+function theatreGame(box){
+ box.innerHTML=`
+ <div class="game-box">
+  <h3>🎭 مسرح الحكايات</h3>
+  <p>اختاري الستارة. كل واحدة تخفي حكاية مختلفة.</p>
+  <div class="action-row" style="justify-content:center">
+   <button class="game-btn" onclick="curtain(0)">🎭 الأولى</button>
+   <button class="game-btn" onclick="curtain(1)">🎭 الثانية</button>
+   <button class="game-btn" onclick="curtain(2)">🎭 الثالثة</button>
+  </div>
+  <div class="feedback" id="curtainFeedback"></div>
+ </div>
+ <div class="game-box">
+  <h3>🎙️ الرسالة الصوتية</h3>
+  <p>أضيفي ملف voice.m4a بجانب index.html لتشغيل تسجيلك.</p>
+  <button class="primary" onclick="playVoice()">استمعي إلى الرسالة ♡</button>
+  <div class="feedback" id="voiceFeedback"></div>
+ </div>`;
+}
+function curtain(n){
+ const stories=[
+  'في ليلة هادئة، ظهرت نجمة تحمل اسم إيناس. ومنذ تلك اللحظة بدأ الكون يضيء.',
+  'كانت هناك أميرة تبحث عن عالم لا يعرفه أحد. وعندما وجدته، جعلته مليئاً بالفرح.',
+  'في نهاية الرحلة، اكتشفت البطلة أن أجمل كنز هو اللحظات الجميلة التي تعيشها.'
+ ];
+ $('curtainFeedback').textContent=stories[n];
+ state.path=n===0?'kind':n===1?'mystery':'stars';save();
+ sound('magic');
+ if(n===2){addKey(10);addSecret('theatre');completeWorld(10)}
+}
+function playVoice(){
+ voice.play().then(()=>{
+  $('voiceFeedback').textContent='تعمل الرسالة الصوتية الآن ♡';
+ }).catch(()=>{
+  $('voiceFeedback').textContent='لم أجد voice.m4a. ضعي الملف بجانب index.html.';
+ });
+}
+
+/* ---------- WORLD 12: FINAL ---------- */
+function finalWorld(box){
+ box.innerHTML=`
+ <div class="game-box" style="text-align:center">
+  <div style="font-size:65px">🌌💗🌌</div>
+  <h3>وصلتِ إلى قلب الكون</h3>
+  <p>كل اختيار اتخذتِه وكل سر اكتشفتِه قادك إلى هنا.</p>
+  <div class="stat">المفاتيح التي جمعتها<b>${state.keys} / 7</b></div>
+  <button class="primary" onclick="openFinalLetter()">افتحي الرسالة الأخيرة 💌</button>
+  <div class="feedback" id="finalFeedback"></div>
+ </div>
+ <div class="game-box">
+  <h3>🔐 الغرفة المخفية</h3>
+  <p>هناك كلمة سر لا يعرفها إلا صاحبة هذا العالم.</p>
+  <input type="text" id="finalPassword" placeholder="كلمة السر">
+  <button class="secondary" onclick="finalSecret()">افتحي الغرفة</button>
+  <div class="feedback" id="finalSecretFeedback"></div>
+ </div>
+ <div class="game-box">
+  <h3>📜 سجل الرحلة</h3>
+  <p>العوالم المكتشفة: ${state.completed.length} / 12</p>
+  <p>الأسرار: ${state.secrets}</p>
+  <p>النقاط: ${state.points}</p>
+ </div>`;
+}
+function openFinalLetter(){
+ if(state.keys<7){
+  $('finalFeedback').textContent='ما زال ينقصك '+(7-state.keys)+' مفاتيح. عودي إلى العوالم السابقة.';
+  sound('error');return;
+ }
+ const ending=state.path==='mystery'
+ ?'لقد اخترتِ طريق الغموض، لكنك اكتشفتِ أن أجمل الأسرار هي الأشياء التي تمنحنا السعادة.'
+ :state.path==='stars'
+ ?'لقد اخترتِ طريق النجوم، وها أنتِ تضيئين هذا الكون مثل نجمة لا تشبه غيرها.'
+ :'لقد اخترتِ طريق الزهور، فصار هذا العالم مكاناً مليئاً باللطف والجمال.';
+ showModal(`
+  <div style="font-size:55px">💌</div>
+  <h2>إلى إيناس...</h2>
+  <p>في هذا الكون الواسع، هناك أشياء كثيرة يمكن أن تكون جميلة: النجوم، والقمر، والزهور، والسماء التي لا تنتهي.</p>
+  <p>لكن بعض الأشخاص يجعلون الأشياء العادية أكثر جمالاً بمجرد وجودهم. ولهذا صُممت هذه الرحلة لتكون عالماً مليئاً بالمفاجآت والرسائل واللحظات الجميلة.</p>
+  <p>${ending}</p>
+  <p>أتمنى لكِ أياماً مليئة بالضحكات، وأحلاماً تتحقق، وأبواباً تفتح على أجمل المفاجآت.</p>
+  <h2>THE END? ✨</h2>
+  <p>النهاية ليست إلا بداية حكاية جديدة. ♡</p>
+  <button class="primary" onclick="closeModal();addSecret('finalLetter')">احتفظي بالرسالة</button>
+ `);
+ sound('win');completeWorld(11);
+}
+function finalSecret(){
+ const v=$('finalPassword').value.trim().toUpperCase();
+ if(v==='INAS7'){
+  $('finalSecretFeedback').textContent='انفتح الباب السري! وجدتِ غرفة النجوم.';
+  addSecret('finalroom');addKey();sound('chest');
+  showModal('<div style="font-size:55px">🌠</div><h2>غرفة النجوم السرية</h2><p>لقد وجدتِ المكان الذي لا يظهر على الخريطة. هنا تحفظ كل الأمنيات.</p>');
+ }else{
+  $('finalSecretFeedback').textContent='الكلمة غير صحيحة. ابحثي عن التلميحات.';
+  sound('error');
+ }
+}
+
+/* ---------- EXTRA SECRETS ---------- */
+function showClue(){
+ showModal(`
+  <div style="font-size:45px">🗝️</div>
+  <h2>تلميح الحارس</h2>
+  <p>بعض الأسرار مخبأة في الأزرار، وبعضها في الكلمات، وبعضها في الأماكن التي لا تتوقعينها.</p>
+  <p>جرّبي الضغط على شعار INAS سبع مرات، واكتشفي الرسائل في العوالم.</p>
+ `);
+}
+function secretMap(){
+ if(state.secrets<3){
+  toast('تحتاجين إلى اكتشاف ثلاثة أسرار أولاً.');
+  sound('error');return;
+ }
+ showModal(`
+  <div style="font-size:48px">🗺️</div>
+  <h2>الخريطة السرية</h2>
+  <p>البوابة ← الغابة ← البلورات ← المكتبة ← الجزيرة ← مدينة الألعاب ← النجوم ← القصر.</p>
+  <p>تذكري: الغرفة الأخيرة لا تفتح إلا بكلمة سر.</p>
+  <button class="primary" onclick="closeModal();addSecret('secretMap')">حفظ الخريطة</button>
+ `);
+}
+function dailyGift(){
+ const today=new Date().toDateString();
+ if(state.lastGift===today){
+  toast('لقد فتحتِ هديتك اليوم بالفعل. عودي غداً! 🎁');return;
+ }
+ state.lastGift=today;
+ const reward=Math.floor(Math.random()*4);
+ sound('chest');
+ if(reward===0){
+  addPoints(50);showModal('<h2>🎁 هدية رائعة!</h2><p>حصلتِ على 50 نقطة سحرية!</p>');
+ }else if(reward===1){
+  addKey();showModal('<h2>🗝️ مفتاح نادر!</h2><p>وجدتِ مفتاحاً جديداً!</p>');
+ }else if(reward===2){
+  addSecret('daily'+today);showModal('<h2>💎 جوهرة سرية!</h2><p>اكتشفتِ هدية نادرة!</p>');
+ }else{
+  addPoints(20);showModal('<h2>🌸 رسالة صغيرة</h2><p>أتمنى أن يكون يومك جميلاً ومليئاً بالابتسامات.</p>');
+ }
+ save();
+}
+
+/* ---------- JOURNAL ---------- */
+function openJournal(){
+ const wishes=state.wishes.length
+ ?state.wishes.map((w,i)=>'<p>🌷 '+(i+1)+'. '+escapeHTML(w)+'</p>').join('')
+ :'<p>لم تزرعي أمنية بعد.</p>';
+ const diary=state.diary.length
+ ?state.diary.map(x=>'<p>✦ '+escapeHTML(x)+'</p>').join('')
+ :'لا توجد رسائل محفوظة بعد.';
+ showModal(`
+  <h2>📖 مذكرات إيناس</h2>
+  <h3>أمنيات الحديقة</h3>${wishes}
+  <h3>أسرار الرحلة</h3>
+  <p>الأسرار المكتشفة: ${state.secrets}</p>
+  <p>العوالم المكتشفة: ${state.completed.length}</p>
+  <h3>رسائل الحارس</h3>${diary}
+ `);
+}
+function escapeHTML(str){
+ return String(str).replace(/[&<>"']/g,s=>({
+  '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+ }[s]));
+}
+
+/* ---------- MODAL AND SETTINGS ---------- */
+function showModal(html){
+ $('modalContent').innerHTML=html;$('modal').classList.remove('hidden');
+}
+function closeModal(){$('modal').classList.add('hidden')}
+function openSettings(){
+ showModal(`
+  <h2>⚙️ إعدادات العالم</h2>
+  <p>الموسيقى: ${musicOn?'تعمل':'متوقفة'}</p>
+  <button class="secondary" onclick="toggleMusic()">تشغيل / إيقاف الموسيقى</button>
+  <button class="secondary" onclick="resetGame()">إعادة الرحلة من البداية</button>
+  <button class="secondary" onclick="closeModal()">إغلاق</button>
+ `);
+}
+function resetGame(){
+ if(confirm('هل تريدين حذف التقدم والبدء من جديد؟')){
+  localStorage.removeItem('inasUniverseSave');
+  state={...defaultState,completed:[],foundSecrets:[],keyWorlds:[],wishes:[],diary:[]};
+  save();closeModal();goHome();toast('بدأت رحلة جديدة!');
+ }
+}
+
+/* ---------- HIDDEN EASTER EGGS ---------- */
+$('logo').addEventListener('click',()=>{
+ logoClicks++;
+ if(logoClicks>=7){
+  logoClicks=0;addSecret('logoegg');
+  showModal('<div style="font-size:55px">🦄</div><h2>لقد وجدتِ السر المخفي!</h2><p>حتى شعار هذا الكون يخفي مفاجأة. أنتِ مستكشفة رائعة!</p>');
+ }
+});
+let titleTimer;
+$('worldTitle').addEventListener('touchstart',()=>{
+ titleTimer=setTimeout(()=>{
+  addSecret('titlehold');
+  toast('اكتشفتِ سراً مخفياً!');
+ },1300);
+});
+$('worldTitle').addEventListener('touchend',()=>clearTimeout(titleTimer));
+
+/* ---------- OPTIONAL COVER IMAGE ---------- */
+$('coverImage').addEventListener('load',function(){
+ this.style.display='block';
+});
+$('coverImage').addEventListener('error',function(){
+ this.style.display='none';
+});
+
+/* ---------- INIT ---------- */
+load();
+renderWorlds();
+</script>
+</body>
+</html>
